@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Калибровка: блокировка сна процессора на время замера -->
+    <!-- Калибровка сети: обмен с ноутбуком в локальной сети Wi-Fi (интернет не используется) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Проверка условий замера: включена ли автосинхронизация (только чтение) -->
+    <uses-permission android:name="android.permission.READ_SYNC_SETTINGS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- 0.21.5: диапазон, канал, скорость и уровень сигнала Wi-Fi — в проверку условий и отчёты (только чтение) -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+
+    <application
+        android:label="FANET KE"
+        android:allowBackup="false"
+        android:theme="@android:style/Theme.Material.Light.DarkActionBar">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".CalibrationService"
+            android:exported="false" />
+
+        <!-- Отдача файлов отчёта в мессенджер или почту (только чтение, по временному разрешению) -->
+        <provider
+            android:name=".ReportFileProvider"
+            android:authorities="ru.spbpu.fanet.app.reports"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>

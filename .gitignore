@@ -1,0 +1,8 @@
+build/
+.gradle/
+**/__pycache__/
+local.properties
+*.idsig
+*.jks
+*.keystore
+!releases/**
